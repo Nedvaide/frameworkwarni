@@ -1,0 +1,4 @@
+ALTER TABLE users
+  ADD COLUMN job_grade INT DEFAULT 0,
+  ADD COLUMN last_job_change BIGINT DEFAULT 0,
+  ADD COLUMN last_salary BIGINT DEFAULT 0;

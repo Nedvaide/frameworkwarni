@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>HUD</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Font Awesome pour les icônes -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+  <div id="hud">
+    <!-- Bloc jauges -->
+    <div class="gauges">
+      <!-- Pile des deux demi-cercles + cœur -->
+     <div class="gauge-stack">
+  <canvas id="gaugeCanvas"></canvas>
+  <i id="healthIcon" class="fa-solid fa-heart" aria-hidden="true"></i>
+</div>
+
+   
+
+    <!-- Bloc infos à droite -->
+    <div id="infoBox" class="glass">
+      <div class="row">
+        <i class="fa-solid fa-sack-dollar"></i>
+        <span id="money">$0</span>
+      </div>
+      <div class="row">
+        <i class="fa-solid fa-location-dot"></i>
+        <span id="zone">Inconnu</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

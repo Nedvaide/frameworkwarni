@@ -1,0 +1,153 @@
+:root{
+  /* Reposition rapide (en vh pour s'adapter à toutes résos) */
+  --hud-left: 3.5vh;
+  --hud-bottom: 6.5vh;
+
+  /* Tailles */
+  --gauge-size: 92px;     /* diamètre visuel */
+  --stroke: 9px;          /* épaisseur des arcs */
+  --gap: 14px;            /* espace jauges <-> box */
+
+  /* Couleurs thème */
+  --clr-text: #ffffff;
+  --clr-track: rgba(255,255,255,.18);
+  --clr-hunger: #ffa34d;            /* orange doux */
+  --clr-thirst: #4db3ff;            /* bleu doux  */
+  --clr-health-good: #29d07f;
+  --clr-health-mid:  #ffb020;
+  --clr-health-low:  #ff5757;
+
+  /* Glass */
+  --glass-bg: rgba(20,20,26,.35);
+  --glass-brd: rgba(255,255,255,.14);
+  --glass-blur: 8px;
+  --glass-shadow: 0 8px 28px rgba(0,0,0,.35);
+  --minimap-size: 16vh;      /* diamètre approx de ta mini-map */
+  --minimap-margin: 1.4vh;   /* espace autour de la mini-map */
+  --hud-extra: 6vh; 
+}
+
+html,body{
+  margin:0;
+  background:transparent;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  color: var(--clr-text);
+}
+
+#hud{
+  position: fixed;
+  left: 60vh;   /* augmente cette valeur pour aller + loin à droite */
+  bottom: 3vh;
+  display: flex;
+  align-items: flex-end;
+  gap: var(--gap);
+  user-select: none;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+
+/* ===== Jauges ===== */
+/* NE PAS bouger .gauges */
+.gauges{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:10px;
+}
+
+/* 👉 Monte uniquement le demi-cercle + cœur */
+.gauge-stack{
+  position: relative;
+  top: -1vh;       /* ajuste: -4vh, -6vh, -8vh… */
+  width: var(--gauge-size);
+  height: calc(var(--gauge-size)*0.72);
+}
+
+.gauge-stack canvas{
+  position:absolute; inset:0;
+  width:100%; height:100%;
+  display:block;
+}
+/* Séparateur discret au milieu des arcs (optionnel) */
+.gauge-stack::after{
+  content:"";
+  position:absolute;
+  left:50%;
+  top:6%;
+  transform:translateX(-50%);
+  width:2px;
+  height:60%;
+  background: linear-gradient(
+    to bottom,
+    rgba(255,255,255,.22),
+    rgba(255,255,255,.10),
+    rgba(0,0,0,.30)
+  );
+  border-radius:2px;
+  filter: drop-shadow(0 2px 6px rgba(0,0,0,.35));
+  pointer-events:none;
+}
+
+/* Cœur au centre (placé DANS .gauge-stack en HTML) */
+/* cœur en dessous du demi-cercle */
+#healthIcon{
+  position: absolute;
+  left: 50%;
+  top: 100%;                       /* juste sous le canvas */
+  transform: translate(-50%, 8px); /* petit espace */
+  font-size: 28px;
+  text-shadow: 0 2px 10px rgba(0,0,0,.55);
+}
+
+
+
+
+
+/* conteneur infos : léger effet 3D oblique */
+#infoBox{
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 14px;
+  min-width: 200px;
+
+  /* semi-3D oblique */
+  transform: perspective(600px) rotateX(10deg) skewX(-6deg);
+  transform-origin: bottom left;
+
+  /* petit fond très léger à l’intérieur pour le contraste du texte */
+  background: linear-gradient(180deg, rgba(0,0,0,.16), rgba(0,0,0,.10));
+  border: 1px solid rgba(255,255,255,.16);
+  box-shadow:
+    0 10px 24px rgba(0,0,0,.35),
+    inset 0 1px 0 rgba(255,255,255,.06);
+}
+
+/* contenu re-droité pour que le texte ne soit pas déformé */
+#infoBox .row{
+  transform: skewX(6deg) rotateX(-10deg); /* inverse la déformation apparente */
+  display:flex; align-items:center; gap:10px;
+  line-height: 1; font-weight: 700;
+  text-shadow: 0 2px 6px rgba(0,0,0,.55);
+}
+
+/* titres & couleurs */
+#infoBox .row:first-child i{ color:#ffd166; }   /* money */
+#infoBox .row:last-child  i{ color:#7aa2ff; }   /* zone  */
+#money, #zone{ font-size: 15px; letter-spacing:.2px; }
+
+
+/* Réduction légère sur petites résolutions */
+@media (max-width: 1366px){
+  :root{ --gauge-size: 84px; --stroke: 8px; }
+  #money, #zone{ font-size: 14px; }
+}
+
+@keyframes heartPulse {
+  0%,100% { transform: translate(-50%,-40%) scale(1);   filter: drop-shadow(0 0 0 rgba(255,0,0,0)); }
+  50%     { transform: translate(-50%,-40%) scale(1.08); filter: drop-shadow(0 0 12px rgba(255,0,0,.9)); }
+}
+#healthIcon.blink {
+  animation: heartPulse .8s infinite both;
+}
